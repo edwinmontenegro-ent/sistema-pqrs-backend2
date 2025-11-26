@@ -1,0 +1,17 @@
+# Secretos y Entorno
+.env
+.venv/
+env/
+
+# Base de Datos
+db_data/
+*.sqlite3
+
+# Python Cache (Basura)
+__pycache__/
+*.pyc
+*.pyo
+
+# IDEs
+.vscode/
+.idea/
