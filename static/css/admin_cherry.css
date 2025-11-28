@@ -1,0 +1,49 @@
+/* --- TEMA CHERRY BLOSSOM FORZADO --- */
+
+/* 1. Fondo principal (Gris oscuro violeta) */
+body, html {
+    background-color: #252028 !important;
+    color: #ffdee6 !important;
+}
+
+/* 2. Barra Superior y Lateral (Un tono mas oscuro) */
+.main-header, .main-sidebar, .navbar {
+    background-color: #1a161c !important;
+}
+
+/* 3. Logo (Magenta) */
+.brand-link {
+    background-color: #8a0d45 !important;
+}
+
+/* 4. Botones Principales (Rosa Fuerte) */
+.btn-primary {
+    background-color: #f06b9e !important;
+    border-color: #f06b9e !important;
+    color: white !important;
+}
+.btn-primary:hover {
+    background-color: #8a0d45 !important;
+    border-color: #8a0d45 !important;
+}
+
+/* 5. Tarjetas y Contenedores */
+.card {
+    background-color: #2d2730 !important;
+    color: #ffdee6 !important;
+}
+.card-header {
+    background-color: #8a0d45 !important;
+    color: white !important;
+}
+
+/* 6. Enlaces y Textos */
+a { color: #f06b9e !important; }
+a:hover { color: #fff !important; }
+
+/* 7. Tablas */
+.table { color: #ffdee6 !important; }
+.table-hover tbody tr:hover {
+    color: #fff !important;
+    background-color: #8a0d45 !important;
+}

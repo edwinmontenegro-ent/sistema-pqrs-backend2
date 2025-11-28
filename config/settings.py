@@ -4,29 +4,28 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-clave-default-desarrollo')
-
 DEBUG = True
-
 ALLOWED_HOSTS = ['*']
 
+# --- APLICACIONES INSTALADAS ---
 INSTALLED_APPS = [
+    'jazzmin',                  # <--- EL DISEÑO (Siempre primero)
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
-    # --- Librerias de Terceros ---
+    # Librerias de terceros
     'rest_framework',
     'corsheaders',
-
-    # --- Mis Aplicaciones ---
+    # Mis Apps
     'apps.pqrs_core',
 ]
 
+# --- MIDDLEWARE ---
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware', # <--- OJO: Debe ir lo mas arriba posible
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -56,6 +55,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
+# --- BASE DE DATOS ---
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -67,6 +67,7 @@ DATABASES = {
     }
 }
 
+# --- VALIDACION DE PASSWORD ---
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -74,20 +75,55 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
+# --- IDIOMA Y ZONA HORARIA ---
 LANGUAGE_CODE = 'es-co'
 TIME_ZONE = 'America/Bogota'
 USE_I18N = True
 USE_TZ = True
 
+# --- ARCHIVOS ESTATICOS (CSS/JS) ---
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# --- Configuracion REST FRAMEWORK ---
+# --- API REST ---
 REST_FRAMEWORK = {
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny', # En produccion esto se cambia, pero para desarrollo facilita todo
-    ]
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny']
+}
+CORS_ALLOW_ALL_ORIGINS = True
+
+# --- LOGIN Y REDIRECCIONES ---
+LOGIN_URL = '/api/v1/ingresar/'
+LOGIN_REDIRECT_URL = '/api/v1/radicar/'
+LOGOUT_REDIRECT_URL = '/api/v1/ingresar/'
+
+# --- CONFIGURACION JAZZMIN (TEMA DARK & PINK) ---
+JAZZMIN_SETTINGS = {
+    "site_title": "QU-B Admin",
+    "site_header": "QU-B PQRS",
+    "site_brand": "QU-B Admin",
+    "welcome_sign": "Bienvenido al Panel QU-B",
+    "copyright": "QU-B Systems",
+    "search_model": ["pqrs_core.PQRS"],
+    "show_ui_builder": False,
+    "custom_css": "css/admin_cherry.css",
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.Group": "fas fa-users",
+        "pqrs_core.PQRS": "fas fa-envelope-open-text",
+        "pqrs_core.TipoPQRS": "fas fa-tags",
+        "pqrs_core.EstadoPQRS": "fas fa-tasks",
+    },
+}
+JAZZMIN_UI_TWEAKS = {
+    "theme": "darkly",
+    "dark_mode_theme": "darkly",
 }
 
-# --- Configuracion CORS (Permitir todo por ahora) ---
-CORS_ALLOW_ALL_ORIGINS = True
+# --- CORRECCION DE SEGURIDAD (PARA QUE NO BLOQUEE ROLES) ---
+CSRF_TRUSTED_ORIGINS = ['http://localhost:8000', 'http://127.0.0.1:8000']
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+# Relajamos seguridad solo para desarrollo local
+CSRF_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = False

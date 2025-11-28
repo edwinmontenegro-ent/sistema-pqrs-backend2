@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radicar Solicitud | QU-B</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-magenta: #8a0d45;
+            --soft-pink: #ffdee6;
+            --accent-pink: #f06b9e;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #252028 0%, #5c2a40 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Tarjeta con efecto cristal */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Decoracion superior */
+        .card-header-custom {
+            background: linear-gradient(90deg, var(--primary-magenta), var(--accent-pink));
+            padding: 30px;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(138, 13, 69, 0.2);
+        }
+
+        .header-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Inputs Personalizados */
+        .input-group-text {
+            background-color: var(--soft-pink);
+            border: none;
+            color: var(--primary-magenta);
+            border-radius: 15px 0 0 15px !important;
+        }
+
+        .custom-input {
+            border: 2px solid #eee;
+            border-left: none;
+            border-radius: 0 15px 15px 0 !important;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        .custom-input:focus {
+            box-shadow: none;
+            border-color: var(--accent-pink);
+            background-color: white;
+        }
+
+        .form-label {
+            font-weight: 800;
+            color: var(--primary-magenta);
+            margin-left: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Boton */
+        .btn-gradient {
+            background: linear-gradient(45deg, var(--primary-magenta), var(--accent-pink));
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(240, 107, 158, 0.4);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(240, 107, 158, 0.6);
+            color: white;
+        }
+
+        .alert-custom {
+            border-radius: 15px;
+            border: none;
+            background-color: #d1e7dd;
+            color: #0f5132;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <div class="card-header-custom">
+            <div class="header-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <h2 class="fw-bold m-0">Radicar Solicitud</h2>
+            <p class="small opacity-75">Ventanilla Única de Atención</p>
+        </div>
+
+        <div class="p-4 p-md-5 pt-2">
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-custom text-center mb-4 shadow-sm">
+                        <i class="fas fa-check-circle me-2"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-4">
+                    <label class="form-label"><i class="fas fa-tag me-2"></i>Tipo de Solicitud</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-list-ul"></i></span>
+                        {{ form.tipo }}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label"><i class="fas fa-heading me-2"></i>Asunto</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-pen"></i></span>
+                        {{ form.asunto }}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label"><i class="fas fa-align-left me-2"></i>Descripción Detallada</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-comment-dots"></i></span>
+                        {{ form.descripcion }}
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-5">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="fas fa-paper-plane me-2"></i> Enviar Solicitud
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
